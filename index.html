@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سایت برگزاری آزمون آنلاین</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .exam-box {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .exam-header {
+            background: linear-gradient(90deg, #3498db, #2c3e50);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .exam-header h2 {
+            font-size: 1.5rem;
+        }
+        
+        .exam-frame-container {
+            position: relative;
+            padding-bottom: 75%; /* نسبت ابعاد 4:3 */
+            height: 0;
+            overflow: hidden;
+        }
+        
+        .exam-frame {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .instructions {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-right: 5px solid #3498db;
+        }
+        
+        .instructions h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .instructions ul {
+            padding-right: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .exam-header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .exam-frame-container {
+                padding-bottom: 100%; /* نسبت مربع در موبایل */
+            }
+        }
+        
+        /* استایل برای حالت لودینگ */
+        .loading-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+        
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>سامانه برگزاری آزمون آنلاین</h1>
+            <p class="description">این صفحه برای نمایش و برگزاری آزمون طراحی شده است. لطفاً قبل از شروع آزمون، راهنمای زیر را مطالعه فرمایید.</p>
+        </header>
+        
+        <main>
+            <div class="exam-box">
+                <div class="exam-header">
+                    <h2>آزمون آنلاین</h2>
+                    <div class="exam-info">
+                        <span>زمان تخمینی: ۳۰ دقیقه</span>
+                    </div>
+                </div>
+                
+                <div class="exam-frame-container">
+                    <!-- قسمت لودینگ تا زمانی که iframe بارگذاری شود -->
+                    <div class="loading-container" id="loading">
+                        <div class="spinner"></div>
+                    </div>
+                    
+                    <!-- iframe برای نمایش محتوای آزمون -->
+                    <iframe 
+                        src="https://survey.porsline.ir/s/1yQjLPG1" 
+                        class="exam-frame" 
+                        id="examFrame"
+                        title="آزمون آنلاین"
+                        allow="camera; microphone; fullscreen"
+                        onload="hideLoading()">
+                    </iframe>
+                </div>
+            </div>
+            
+            <div class="instructions">
+                <h3>راهنمای شرکت در آزمون</h3>
+                <ul>
+                    <li>لطفاً قبل از شروع آزمون، اطمینان حاصل کنید که اتصال اینترنت شما پایدار است.</li>
+                    <li>مدت زمان آزمون ۳۰ دقیقه می‌باشد و پس از اتمام زمان، آزمون به صورت خودکار بسته خواهد شد.</li>
+                    <li>پس از شروع آزمون، صفحه را رفرش نکنید و از دکمه بازگشت مرورگر استفاده نکنید.</li>
+                    <li>برای بهترین تجربه، از مرورگرهای Chrome، Firefox یا Edge استفاده نمایید.</li>
+                    <li>در صورت بروز هرگونه مشکل فنی، لطفاً با پشتیبانی تماس بگیرید.</li>
+                </ul>
+            </div>
+        </main>
+        
+        <footer>
+            <p>تمامی حقوق این سامانه محفوظ است. © ۱۴۰۳</p>
+            <p>طراحی شده برای نمایش و برگزاری آزمون‌های آنلاین</p>
+        </footer>
+    </div>
+    
+    <script>
+        // اسکریپت برای مخفی کردن انیمیشن لودینگ پس از بارگذاری iframe
+        function hideLoading() {
+            const loadingElement = document.getElementById('loading');
+            loadingElement.style.display = 'none';
+            
+            // نمایش پیام پس از بارگذاری
+            console.log('آزمون با موفقیت بارگذاری شد.');
+        }
+        
+        // در صورت خطا در بارگذاری iframe
+        document.getElementById('examFrame').addEventListener('error', function() {
+            const loadingElement = document.getElementById('loading');
+            loadingElement.innerHTML = '<p style="color: #e74c3c; font-size: 1.2rem;">خطا در بارگذاری آزمون. لطفاً صفحه را رفرش کنید یا بعداً تلاش نمایید.</p>';
+        });
+        
+        // برای نمایش بهتر در دستگاه‌های موبایل
+        window.addEventListener('resize', function() {
+            const frameContainer = document.querySelector('.exam-frame-container');
+            if (window.innerWidth <= 768) {
+                frameContainer.style.paddingBottom = '100%';
+            } else {
+                frameContainer.style.paddingBottom = '75%';
+            }
+        });
+    </script>
+</body>
+</html>
